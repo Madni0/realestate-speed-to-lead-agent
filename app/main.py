@@ -3,6 +3,7 @@
 POST /leads   receive a lead, score it, reply instantly, alert on hot leads
 GET  /leads   list processed leads (newest first)
 GET  /health  health check
+GET  /dashboard live dashboard
 """
 import os
 import time
@@ -12,12 +13,14 @@ from datetime import datetime, timezone
 import httpx
 from fastapi import FastAPI
 
+from .dashboard import router as dashboard_router
 from .followup import plan_follow_ups
 from .messages import build_reply
 from .models import Lead, LeadResult
 from .scoring import score_lead
 
 app = FastAPI(title="Real Estate Speed-to-Lead Agent", version="1.0.0")
+app.include_router(dashboard_router)
 LEADS: list[LeadResult] = []  # in-memory store; swap for a DB or Google Sheet
 
 
