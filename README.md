@@ -4,6 +4,8 @@ An open-source **AI lead qualification and follow-up automation** service for re
 
 ![Demo results](docs/demo-results.png)
 
+**Demo video:** [docs/speed-to-lead-demo.mp4](docs/speed-to-lead-demo.mp4) (40 seconds): a real run of the n8n email workflow with a sample lead. Form to inbox in under 2 seconds.
+
 ## The problem
 
 Most agencies don't lose deals because of a lack of leads. They lose them because of **slow and inconsistent follow-up**. A buyer fills in a form while the agent is at a viewing, and by the time someone replies, the buyer has spoken to another agency.
@@ -54,15 +56,23 @@ curl -X POST http://localhost:8000/leads \
        "location":"Austin, TX","message":"Can we book a viewing this week?"}'
 ```
 
+Live dashboard: `http://localhost:8000/dashboard` (leads appear as they arrive; click one to see the score reasons, the reply sent and the follow-up plan)
+
 Interactive API docs: `http://localhost:8000/docs`
 
 | Endpoint | Purpose |
 |---|---|
 | `POST /leads` | Score a lead, reply, alert and plan follow-ups |
 | `GET /leads?tier=hot` | List processed leads, optionally by tier |
+| `GET /dashboard` | Live dashboard |
 | `GET /health` | Health check |
 
-## n8n workflow
+## n8n workflows
+
+- `n8n/speed-to-lead-email-workflow.json` (used in the demo video): form webhook → agent API → instant reply email to the lead → hot-lead alert email to the agent. Add your own SMTP credential after importing.
+- `n8n/speed-to-lead-workflow.json`: the same idea with a Slack alert.
+- `demo/lead-form.html`: the sample agency enquiry form used in the video.
+
 
 Import `n8n/speed-to-lead-workflow.json` into n8n. The flow is:
 
@@ -73,7 +83,7 @@ Set `AGENT_URL` and `SLACK_WEBHOOK_URL` as n8n environment variables, then conne
 ## Tests
 
 ```bash
-python -m pytest -q   # 12 tests: scoring, follow-up plans, replies, API validation
+python -m pytest -q   # 13 tests: scoring, follow-up plans, replies, API validation, dashboard
 ```
 
 ## Project structure
@@ -81,6 +91,7 @@ python -m pytest -q   # 12 tests: scoring, follow-up plans, replies, API validat
 ```
 app/
   main.py       FastAPI service and agent alerts
+  dashboard.py  live dashboard page
   scoring.py    transparent 0-100 lead scoring
   messages.py   instant reply (LLM with template fallback)
   followup.py   follow-up cadence per tier
