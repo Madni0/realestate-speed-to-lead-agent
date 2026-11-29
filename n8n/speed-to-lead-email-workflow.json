@@ -1,0 +1,191 @@
+{
+  "name": "Real Estate Speed-to-Lead",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "onReceived",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "n1",
+      "name": "New Lead (Website Form)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "new-lead-0001"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/leads",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "n2",
+      "name": "Score Lead (AI Agent API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "Lone Star Realty <hello@lonestarrealty.test>",
+        "toEmail": "={{ $json.lead.email }}",
+        "subject": "=Thanks for your enquiry, {{ $json.lead.name.split(' ')[0] }}",
+        "emailFormat": "text",
+        "text": "={{ $json.reply }}\n\nLone Star Realty",
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Instant Reply to Lead",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_ME",
+          "name": "Your SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Score Lead (AI Agent API)').item.json.tier }}",
+              "rightValue": "hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n4",
+      "name": "Hot Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "Speed-to-Lead Agent <agent@lonestarrealty.test>",
+        "toEmail": "sarah.agent@lonestarrealty.test",
+        "subject": "={{ '\ud83d\udd25 HOT LEAD: ' + $('Score Lead (AI Agent API)').item.json.lead.name + ' (' + $('Score Lead (AI Agent API)').item.json.score + '/100) - call now' }}",
+        "emailFormat": "text",
+        "text": "={{ 'Call ' + $('Score Lead (AI Agent API)').item.json.lead.name + ' now: ' + ($('Score Lead (AI Agent API)').item.json.lead.phone || $('Score Lead (AI Agent API)').item.json.lead.email) + '\\n\\nWhy this lead is hot:\\n- ' + $('Score Lead (AI Agent API)').item.json.reasons.join('\\n- ') + '\\n\\nTheir message: ' + $('Score Lead (AI Agent API)').item.json.lead.message + '\\n\\nInstant reply already sent.' }}",
+        "options": {}
+      },
+      "id": "n5",
+      "name": "Alert Agent",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1040,
+        200
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_ME",
+          "name": "Your SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "n6",
+      "name": "Add to Nurture",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "New Lead (Website Form)": {
+      "main": [
+        [
+          {
+            "node": "Score Lead (AI Agent API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Lead (AI Agent API)": {
+      "main": [
+        [
+          {
+            "node": "Instant Reply to Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instant Reply to Lead": {
+      "main": [
+        [
+          {
+            "node": "Hot Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot Lead?": {
+      "main": [
+        [
+          {
+            "node": "Alert Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add to Nurture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
