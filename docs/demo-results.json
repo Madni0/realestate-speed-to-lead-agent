@@ -1,0 +1,235 @@
+[
+  {
+    "id": "f3f6a601",
+    "received_at": "2026-11-29T16:03:25.220290Z",
+    "lead": {
+      "name": "Sarah Collins",
+      "email": "sarah.collins@example.com",
+      "phone": "+1 555 0101",
+      "intent": "buy",
+      "timeline": "0-30 days",
+      "budget": 450000,
+      "pre_approved": true,
+      "location": "Austin, TX",
+      "source": "website",
+      "message": "We are pre-approved and would love a viewing of the 3-bed on Oak Street this week."
+    },
+    "score": 95,
+    "tier": "hot",
+    "reasons": [
+      "+35 timeline: 0-30 days",
+      "+20 pre-approved or cash buyer",
+      "+15 budget shared ($450,000)",
+      "+15 ready-to-act wording: viewing, this week",
+      "+10 phone number provided"
+    ],
+    "reply": "Hi Sarah, thanks for reaching out! I can see you're ready to move in Austin, TX. One of our agents will call you in the next few minutes on +1 555 0101. Is there a time today that works best for a viewing?",
+    "reply_source": "template",
+    "agent_alerted": false,
+    "follow_ups": [
+      {
+        "send_at": "2026-11-29T16:03:25.220290Z",
+        "channel": "call",
+        "note": "Agent calls the lead now"
+      },
+      {
+        "send_at": "2026-11-29T18:03:25.220290Z",
+        "channel": "sms",
+        "note": "Confirm viewing time"
+      },
+      {
+        "send_at": "2026-11-30T16:03:25.220290Z",
+        "channel": "email",
+        "note": "Send matching listings"
+      },
+      {
+        "send_at": "2026-12-02T16:03:25.220290Z",
+        "channel": "call",
+        "note": "Check in and book next step"
+      }
+    ],
+    "response_seconds": 0.0002
+  },
+  {
+    "id": "1f884593",
+    "received_at": "2026-11-29T16:03:25.226223Z",
+    "lead": {
+      "name": "James Patel",
+      "email": "james.patel@example.com",
+      "phone": "+1 555 0102",
+      "intent": "sell",
+      "timeline": "1-3 months",
+      "budget": 600000,
+      "pre_approved": false,
+      "location": "Austin, TX",
+      "source": "referral",
+      "message": "Thinking about selling our home in spring. What is it worth?"
+    },
+    "score": 50,
+    "tier": "warm",
+    "reasons": [
+      "+20 timeline: 1-3 months",
+      "+15 budget shared ($600,000)",
+      "+10 phone number provided",
+      "+5 referral source"
+    ],
+    "reply": "Hi James, thanks for your message! I'll send you a few properties in Austin, TX that match what you're looking for. What matters most to you: location, size or price?",
+    "reply_source": "template",
+    "agent_alerted": false,
+    "follow_ups": [
+      {
+        "send_at": "2026-11-30T16:03:25.226223Z",
+        "channel": "email",
+        "note": "Share 3 listings that match"
+      },
+      {
+        "send_at": "2026-12-02T16:03:25.226223Z",
+        "channel": "sms",
+        "note": "Ask if they want a viewing"
+      },
+      {
+        "send_at": "2026-12-06T16:03:25.226223Z",
+        "channel": "email",
+        "note": "Local market update"
+      },
+      {
+        "send_at": "2026-12-13T16:03:25.226223Z",
+        "channel": "call",
+        "note": "Personal check-in"
+      }
+    ],
+    "response_seconds": 0.0001
+  },
+  {
+    "id": "414047aa",
+    "received_at": "2026-11-29T16:03:25.231455Z",
+    "lead": {
+      "name": "Emily Nguyen",
+      "email": "emily.nguyen@example.com",
+      "phone": null,
+      "intent": "buy",
+      "timeline": "3-6 months",
+      "budget": null,
+      "pre_approved": false,
+      "location": "Round Rock, TX",
+      "source": "zillow",
+      "message": "Looking for a starter home, still saving for the deposit."
+    },
+    "score": 10,
+    "tier": "cold",
+    "reasons": [
+      "+10 timeline: 3-6 months"
+    ],
+    "reply": "Hi Emily, thanks for getting in touch with our team. Whenever you're ready, we're happy to help in Round Rock, TX. Would a short monthly market update be useful?",
+    "reply_source": "template",
+    "agent_alerted": false,
+    "follow_ups": [
+      {
+        "send_at": "2026-12-06T16:03:25.231455Z",
+        "channel": "email",
+        "note": "Helpful buyer/seller guide"
+      },
+      {
+        "send_at": "2026-12-29T16:03:25.231455Z",
+        "channel": "email",
+        "note": "Monthly market update"
+      },
+      {
+        "send_at": "2027-01-28T16:03:25.231455Z",
+        "channel": "email",
+        "note": "Ask if plans have changed"
+      }
+    ],
+    "response_seconds": 0.0001
+  },
+  {
+    "id": "159f78f7",
+    "received_at": "2026-11-29T16:03:25.235586Z",
+    "lead": {
+      "name": "Mike Torres",
+      "email": "mike.torres@example.com",
+      "phone": null,
+      "intent": "rent",
+      "timeline": "just browsing",
+      "budget": null,
+      "pre_approved": false,
+      "location": null,
+      "source": "facebook_ad",
+      "message": "Just looking at prices for now."
+    },
+    "score": 0,
+    "tier": "cold",
+    "reasons": [],
+    "reply": "Hi Mike, thanks for getting in touch with our team. Whenever you're ready, we're happy to help. Would a short monthly market update be useful?",
+    "reply_source": "template",
+    "agent_alerted": false,
+    "follow_ups": [
+      {
+        "send_at": "2026-12-06T16:03:25.235586Z",
+        "channel": "email",
+        "note": "Helpful buyer/seller guide"
+      },
+      {
+        "send_at": "2026-12-29T16:03:25.235586Z",
+        "channel": "email",
+        "note": "Monthly market update"
+      },
+      {
+        "send_at": "2027-01-28T16:03:25.235586Z",
+        "channel": "email",
+        "note": "Ask if plans have changed"
+      }
+    ],
+    "response_seconds": 0.0001
+  },
+  {
+    "id": "1140a43c",
+    "received_at": "2026-11-29T16:03:25.238852Z",
+    "lead": {
+      "name": "Aisha Rahman",
+      "email": "aisha.rahman@example.com",
+      "phone": "+1 555 0105",
+      "intent": "buy",
+      "timeline": "0-30 days",
+      "budget": 320000,
+      "pre_approved": false,
+      "location": "Austin, TX",
+      "source": "website",
+      "message": "Relocating for work next month, need a 2-bed condo ASAP."
+    },
+    "score": 75,
+    "tier": "hot",
+    "reasons": [
+      "+35 timeline: 0-30 days",
+      "+15 budget shared ($320,000)",
+      "+15 ready-to-act wording: asap",
+      "+10 phone number provided"
+    ],
+    "reply": "Hi Aisha, thanks for reaching out! I can see you're ready to move in Austin, TX. One of our agents will call you in the next few minutes on +1 555 0105. Is there a time today that works best for a viewing?",
+    "reply_source": "template",
+    "agent_alerted": false,
+    "follow_ups": [
+      {
+        "send_at": "2026-11-29T16:03:25.238852Z",
+        "channel": "call",
+        "note": "Agent calls the lead now"
+      },
+      {
+        "send_at": "2026-11-29T18:03:25.238852Z",
+        "channel": "sms",
+        "note": "Confirm viewing time"
+      },
+      {
+        "send_at": "2026-11-30T16:03:25.238852Z",
+        "channel": "email",
+        "note": "Send matching listings"
+      },
+      {
+        "send_at": "2026-12-02T16:03:25.238852Z",
+        "channel": "call",
+        "note": "Check in and book next step"
+      }
+    ],
+    "response_seconds": 0.0001
+  }
+]
