@@ -38,3 +38,8 @@ def test_filter_by_tier():
     hot = client.get("/leads", params={"tier": "hot"}).json()
     assert hot and all(l["tier"] == "hot" for l in hot)
     assert len(client.get("/leads").json()) == len(SAMPLES)
+
+
+def test_dashboard_page():
+    r = client.get("/dashboard")
+    assert r.status_code == 200 and "Speed-to-Lead Dashboard" in r.text
