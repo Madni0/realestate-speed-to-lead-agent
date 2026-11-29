@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Sarah Collins",
+    "email": "sarah.collins@example.com",
+    "phone": "+1 555 0101",
+    "intent": "buy",
+    "timeline": "0-30 days",
+    "budget": 450000,
+    "pre_approved": true,
+    "location": "Austin, TX",
+    "source": "website",
+    "message": "We are pre-approved and would love a viewing of the 3-bed on Oak Street this week."
+  },
+  {
+    "name": "James Patel",
+    "email": "james.patel@example.com",
+    "phone": "+1 555 0102",
+    "intent": "sell",
+    "timeline": "1-3 months",
+    "budget": 600000,
+    "pre_approved": false,
+    "location": "Austin, TX",
+    "source": "referral",
+    "message": "Thinking about selling our home in spring. What is it worth?"
+  },
+  {
+    "name": "Emily Nguyen",
+    "email": "emily.nguyen@example.com",
+    "intent": "buy",
+    "timeline": "3-6 months",
+    "location": "Round Rock, TX",
+    "source": "zillow",
+    "message": "Looking for a starter home, still saving for the deposit."
+  },
+  {
+    "name": "Mike Torres",
+    "email": "mike.torres@example.com",
+    "intent": "rent",
+    "timeline": "just browsing",
+    "source": "facebook_ad",
+    "message": "Just looking at prices for now."
+  },
+  {
+    "name": "Aisha Rahman",
+    "email": "aisha.rahman@example.com",
+    "phone": "+1 555 0105",
+    "intent": "buy",
+    "timeline": "0-30 days",
+    "budget": 320000,
+    "pre_approved": false,
+    "location": "Austin, TX",
+    "source": "website",
+    "message": "Relocating for work next month, need a 2-bed condo ASAP."
+  }
+]
